@@ -421,7 +421,7 @@ function render(){
     .map(([v, nome]) => `<button data-v="${v}" class="${v === vista ? 'on' : ''}" aria-pressed="${v === vista}">${nome}</button>`).join('');
   $('#vista').onclick = e => { const v = e.target.dataset.v; if (!v) return; store.set('vista', v); render(); };
   const ls = vista === 'todos' ? todas : todas.filter(l => l.origem === vista);
-  if (ls.length && ls.every(l => l.privada)) $('#adminBar').insertAdjacentHTML('beforeend', '<span class="hint" style="flex-basis:100%"><b>Aba privada:</b> só você vê. Uma linha por conta da Umuarama; contas novas entram sozinhas a cada importação.</span>');
+  if (ls.length && ls.every(l => l.privada)) $('#adminBar').insertAdjacentHTML('beforeend', '<span class="hint" style="flex-basis:100%"><b>Aba privada:</b> só quem tem acesso liberado vê (hoje Gustavo e Sara). Uma linha por conta da Umuarama; contas novas entram sozinhas a cada importação.</span>');
   if (!ls.length) { $('#conteudo').innerHTML = `<div class="empty"><div class="ttl">Sem linhas de orçamento</div>${isAdmin() ? 'Use “Nova linha” para cadastrar.' : 'A administração ainda não cadastrou o orçamento deste departamento.'}</div>`; return; }
 
   const f = fracPeriodo();
@@ -588,7 +588,7 @@ async function abrirEditor(l){
       <label class="fld">Ordem<input id="eOrd" inputmode="numeric" value="${l.ordem ?? ''}"></label>
     </div>
     ${S.user.ve_privadas ? `<label class="fld" style="flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);font-weight:400">
-      <input type="checkbox" id="ePriv" ${(l.privada ?? !!DEPTOS_PRIVADOS[l.departamento]) ? 'checked' : ''}> Linha privada (só quem vê privadas, hoje só você)</label>` : ''}
+      <input type="checkbox" id="ePriv" ${(l.privada ?? !!DEPTOS_PRIVADOS[l.departamento]) ? 'checked' : ''}> Linha privada (só quem vê privadas: hoje Gustavo e Sara)</label>` : ''}
     <div class="fld">Origem<div class="seg" id="eOrig"><button data-v="condominio">Condomínio</button><button data-v="spe">SPE</button></div></div>
     <div class="fld">Realizado<div class="seg" id="eFonte"><button data-v="manual">Digitado</button><button data-v="pagamentos">Pagamentos SPE</button><button data-v="umuarama">Conta da Umuarama</button></div></div>
     <div id="eManual"><label class="fld">Realizado (R$)<input id="eReal" inputmode="decimal" value="${l.realizado_manual ?? ''}"></label></div>
